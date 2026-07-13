@@ -69,6 +69,12 @@ CONTACTS_READONLY_SCOPE = "https://www.googleapis.com/auth/contacts.readonly"
 # Google Custom Search API scope
 CUSTOM_SEARCH_SCOPE = "https://www.googleapis.com/auth/cse"
 
+# Google Meet REST API v2 scopes
+MEET_SPACE_CREATED_SCOPE = "https://www.googleapis.com/auth/meetings.space.created"
+MEET_SPACE_READONLY_SCOPE = "https://www.googleapis.com/auth/meetings.space.readonly"
+# Required to PATCH the settings of a space (incl. spaces the app did not create).
+MEET_SPACE_SETTINGS_SCOPE = "https://www.googleapis.com/auth/meetings.space.settings"
+
 # Google Apps Script API scopes
 SCRIPT_PROJECTS_SCOPE = "https://www.googleapis.com/auth/script.projects"
 SCRIPT_PROJECTS_READONLY_SCOPE = (
@@ -182,6 +188,15 @@ CONTACTS_SCOPES = [CONTACTS_SCOPE, CONTACTS_READONLY_SCOPE]
 
 CUSTOM_SEARCH_SCOPES = [CUSTOM_SEARCH_SCOPE]
 
+# Google Meet: create a configured space, read a space, and patch the settings of an
+# existing space (incl. spaces this app did not create — needs the settings scope).
+# Readonly scope is kept for read-only mode token requests.
+MEET_SCOPES = [
+    MEET_SPACE_CREATED_SCOPE,
+    MEET_SPACE_READONLY_SCOPE,
+    MEET_SPACE_SETTINGS_SCOPE,
+]
+
 SCRIPT_SCOPES = [
     SCRIPT_PROJECTS_SCOPE,
     SCRIPT_PROJECTS_READONLY_SCOPE,
@@ -208,6 +223,7 @@ TOOL_SCOPES_MAP = {
     "contacts": CONTACTS_SCOPES,
     "search": CUSTOM_SEARCH_SCOPES,
     "appscript": SCRIPT_SCOPES,
+    "meet": MEET_SCOPES,
 }
 
 # Tool-to-read-only-scopes mapping
@@ -230,6 +246,7 @@ TOOL_READONLY_SCOPES_MAP = {
         SCRIPT_METRICS_SCOPE,
         DRIVE_READONLY_SCOPE,
     ],
+    "meet": [MEET_SPACE_READONLY_SCOPE],
 }
 
 

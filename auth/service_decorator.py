@@ -58,6 +58,9 @@ from auth.scopes import (
     CONTACTS_SCOPE,
     CONTACTS_READONLY_SCOPE,
     CUSTOM_SEARCH_SCOPE,
+    MEET_SPACE_CREATED_SCOPE,
+    MEET_SPACE_READONLY_SCOPE,
+    MEET_SPACE_SETTINGS_SCOPE,
     SCRIPT_PROJECTS_SCOPE,
     SCRIPT_PROJECTS_READONLY_SCOPE,
     SCRIPT_DEPLOYMENTS_SCOPE,
@@ -528,6 +531,7 @@ SERVICE_CONFIGS = {
     "people": {"service": "people", "version": "v1"},
     "customsearch": {"service": "customsearch", "version": "v1"},
     "script": {"service": "script", "version": "v1"},
+    "meet": {"service": "meet", "version": "v2"},
 }
 
 
@@ -575,6 +579,10 @@ SCOPE_GROUPS = {
     "contacts_read": CONTACTS_READONLY_SCOPE,
     # Custom Search scope
     "customsearch": CUSTOM_SEARCH_SCOPE,
+    # Google Meet scopes
+    "meet_create": MEET_SPACE_CREATED_SCOPE,
+    "meet_readonly": MEET_SPACE_READONLY_SCOPE,
+    "meet_settings": MEET_SPACE_SETTINGS_SCOPE,
     # Apps Script scopes
     "script_readonly": SCRIPT_PROJECTS_READONLY_SCOPE,
     "script_projects": SCRIPT_PROJECTS_SCOPE,

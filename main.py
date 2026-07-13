@@ -189,6 +189,7 @@ SERVICE_MODULES = {
     "contacts": "gcontacts.contacts_tools",
     "search": "gsearch.search_tools",
     "appscript": "gappsscript.apps_script_tools",
+    "meet": "gmeet.meet_tools",
 }
 VALID_SERVICES = frozenset(SERVICE_MODULES)
 
