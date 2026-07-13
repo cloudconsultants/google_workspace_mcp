@@ -1,5 +1,23 @@
 <!-- mcp-name: io.github.taylorwilsdon/workspace-mcp -->
 
+> ## 🔱 Cloud Consultants fork — what this adds over upstream
+>
+> This is a fork of [`taylorwilsdon/google_workspace_mcp`](https://github.com/taylorwilsdon/google_workspace_mcp). **Upstream has no Google Meet tools at all.** This fork adds a **Google Meet module (`gmeet`)** built on the Meet REST API v2, so an AI assistant can create and audit fully-configured Meet spaces — settings that the Calendar API cannot reach:
+>
+> | Tool | What it does | Not in upstream |
+> |---|---|---|
+> | **`create_meet_space`** | Mints a pre-configured Meet space and returns a `conference_data` block to attach to a calendar event. Defaults bake in our meeting standard: **access `OPEN`** (everyone joins directly, no knocking), **auto-record ON**, **auto-transcribe ON**, **auto Gemini "take notes for me" ON**. | ✅ new |
+> | **`get_meet_space`** | Reads a space's actual `SpaceConfig` to verify access type, recording, transcription, and smart-notes settings. | ✅ new |
+> | **`update_meet_space`** | Patches an existing space (`spaces.patch`, partial `updateMask`) to bring non-compliant meetings up to standard — e.g. flip `TRUSTED`→`OPEN` or auto-record `OFF`→`ON` — without disturbing other settings. | ✅ new |
+>
+> **Why it exists:** these settings live in the Meet API's `SpaceConfig`, **not** the Calendar API. Calendar's own "add Google Meet" only mints a default, unconfigured link — it cannot set quick-access, auto-recording, auto-transcription, or auto-notes. This fork closes that gap so every meeting an agent books captures the full AI artifact set (recording + transcript + notes) automatically.
+>
+> **New OAuth scope:** adds `https://www.googleapis.com/auth/meetings.space.settings` (alias `meet_settings`), required to patch spaces the app did not itself create. Existing installs need a one-time re-consent.
+>
+> **Notes / caveats:** transcript **language** is not an API setting — Google uses the host's Meet UI language (set Meet → Settings → Language once). Auto-**sending** notes to participants is also not a `SpaceConfig` flag; Gemini notes go to the host, who shares them onward.
+>
+> Everything below is upstream's original README.
+
 <div align="center">
 
 # <span style="color:#cad8d9">Google Workspace MCP Server</span> <img src="https://github.com/user-attachments/assets/b89524e4-6e6e-49e6-ba77-00d6df0c6e5c" width="80" align="right" />
