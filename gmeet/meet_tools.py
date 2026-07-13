@@ -15,6 +15,13 @@ pass-through and sets conferenceDataVersion=1 for you).
 Note on transcript language: the Meet API has no language field. The transcript is
 generated in the meeting host's Meet UI language. To get Spanish transcripts, the host
 sets Meet -> Settings -> Language -> Español once (account-wide).
+
+Note on update_meet_space ownership: `spaces.patch` only succeeds on spaces THIS app
+created via `spaces.create`. Reading any accessible space works, but patching a space that
+Google Calendar / Gemini minted (the default "add Google Meet" link) returns HTTP 403
+"Permission denied on resource Space". To standardize a Calendar-native meeting, create a
+fresh space here and swap it onto the event's `conferenceData` (Calendar events.patch,
+conferenceDataVersion=1) — changing only the conference does not reset attendee RSVPs.
 """
 
 import json

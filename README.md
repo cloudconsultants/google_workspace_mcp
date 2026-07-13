@@ -8,11 +8,13 @@
 > |---|---|---|
 > | **`create_meet_space`** | Mints a pre-configured Meet space and returns a `conference_data` block to attach to a calendar event. Defaults bake in our meeting standard: **access `OPEN`** (everyone joins directly, no knocking), **auto-record ON**, **auto-transcribe ON**, **auto Gemini "take notes for me" ON**. | ✅ new |
 > | **`get_meet_space`** | Reads a space's actual `SpaceConfig` to verify access type, recording, transcription, and smart-notes settings. | ✅ new |
-> | **`update_meet_space`** | Patches an existing space (`spaces.patch`, partial `updateMask`) to bring non-compliant meetings up to standard — e.g. flip `TRUSTED`→`OPEN` or auto-record `OFF`→`ON` — without disturbing other settings. | ✅ new |
+> | **`update_meet_space`** | Patches an **app-created** space (`spaces.patch`, partial `updateMask`) — e.g. flip `TRUSTED`→`OPEN` or auto-record `OFF`→`ON` — without disturbing other settings. See the ownership caveat below. | ✅ new |
 >
 > **Why it exists:** these settings live in the Meet API's `SpaceConfig`, **not** the Calendar API. Calendar's own "add Google Meet" only mints a default, unconfigured link — it cannot set quick-access, auto-recording, auto-transcription, or auto-notes. This fork closes that gap so every meeting an agent books captures the full AI artifact set (recording + transcript + notes) automatically.
 >
 > **New OAuth scope:** adds `https://www.googleapis.com/auth/meetings.space.settings` (alias `meet_settings`), required to patch spaces the app did not itself create. Existing installs need a one-time re-consent.
+>
+> **`update_meet_space` ownership caveat:** the Meet REST API only lets an app **patch spaces it created itself** (`spaces.create`). Reading (`get_meet_space`) works on any space you can access, but `spaces.patch` returns `403 Permission denied on resource Space` for a space Google Calendar/Gemini minted (the default "add Google Meet" link). To bring such a **Calendar-native** meeting up to standard, don't patch it — instead `create_meet_space` a fresh compliant space and swap it onto the event by updating the event's `conferenceData` (Calendar `events.patch` with `conferenceDataVersion=1`). Changing only the conference does **not** reset attendee RSVPs; sending updates just refreshes the join link. Best practice: **create the space at booking time** so Calendar never mints an unmanageable link.
 >
 > **Notes / caveats:** transcript **language** is not an API setting — Google uses the host's Meet UI language (set Meet → Settings → Language once). Auto-**sending** notes to participants is also not a `SpaceConfig` flag; Gemini notes go to the host, who shares them onward.
 >
